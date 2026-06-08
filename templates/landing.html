@@ -19,7 +19,7 @@
     </p>
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-        <a href="#" class="btn-primary">See how it works</a>
+        <a href="#" class="btn-primary" id="js-video-btn">See how it works</a>
     </div>
     <div class="hero-visual">
         <div class="mock-browser">
@@ -99,4 +99,53 @@
     </div>
 </section>
 
+<div class="video-modal" id="js-video-modal" aria-hidden="true">
+    <div class="video-modal-backdrop" id="js-video-backdrop"></div>
+    <div class="video-modal-dialog">
+        <button class="video-modal-close" id="js-video-close" aria-label="Close">&times;</button>
+        <div class="video-modal-embed">
+            <iframe
+                id="js-video-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var modal    = document.getElementById('js-video-modal');
+    var iframe   = document.getElementById('js-video-iframe');
+    var trigger  = document.getElementById('js-video-btn');
+    var closeBtn = document.getElementById('js-video-close');
+    var backdrop = document.getElementById('js-video-backdrop');
+    var src      = iframe.dataset.src;
+
+    function openModal() {
+        iframe.src = src;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        iframe.src = '';
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
+    });
+}());
+</script>
 {% endblock %}
